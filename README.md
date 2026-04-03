@@ -6,6 +6,7 @@ A macOS menu bar app that shows your Porsche vehicle's battery level, range, and
 
 - Battery percentage and range displayed in the menu bar
 - Vehicle info card with image, mileage, and lock status
+- Switch between front, side, rear, and top vehicle views
 - Multi-vehicle support with vehicle switcher
 - Configurable auto-refresh interval (1-30 minutes)
 - Biometric authentication (Touch ID) on refresh
@@ -14,33 +15,14 @@ A macOS menu bar app that shows your Porsche vehicle's battery level, range, and
 
 ## Requirements
 
-- macOS 13.0+ (Apple Silicon)
+- macOS 13.0+ (Apple Silicon or Intel)
 - Porsche ID account with Porsche Connect subscription
-- [SwiftPorscheConnect](https://github.com/peerb/SwiftPorscheConnect) cloned as a sibling directory
 
-## Setup
+## Download
 
-```bash
-# Clone both repos side by side
-git clone https://github.com/peerb/PorscheBar.git
-git clone https://github.com/peerb/SwiftPorscheConnect.git
+Grab the latest `PorscheBar.app.zip` from [Releases](https://github.com/peerb/PorscheBar/releases), unzip it, and drag to Applications.
 
-# Create a self-signed code signing certificate (one-time)
-# This prevents macOS Keychain password prompts on every launch
-cd PorscheBar
-./setup-signing.sh
-# If the script fails, create manually via Keychain Access:
-#   1. Open Keychain Access.app
-#   2. Menu: Keychain Access > Certificate Assistant > Create a Certificate...
-#   3. Name: PorscheBar Development
-#   4. Identity Type: Self Signed Root
-#   5. Certificate Type: Code Signing
-#   6. Click Create, then double-click it > Trust > Code Signing: Always Trust
-
-# Build and run
-./build.sh
-open PorscheBar.app
-```
+On first launch, macOS will show "cannot be opened because the developer cannot be verified." To bypass this: right-click the app, select **Open**, then click **Open** in the dialog.
 
 ## Usage
 
@@ -49,6 +31,31 @@ open PorscheBar.app
 3. Approve Keychain access with "Always Allow" (first launch only)
 4. Click the battery icon to see vehicle details
 5. Use "Refresh Now" or wait for auto-refresh
+
+## Building from Source
+
+Requires Xcode Command Line Tools (`xcode-select --install`).
+
+```bash
+# Clone both repos side by side
+git clone https://github.com/peerb/PorscheBar.git
+git clone https://github.com/peerb/SwiftPorscheConnect.git
+
+cd PorscheBar
+
+# Optional: create a self-signed certificate to avoid Keychain prompts
+# on every launch during development (one-time setup)
+./setup-signing.sh
+
+# Build and run
+./build.sh
+open PorscheBar.app
+```
+
+If `setup-signing.sh` fails, create the certificate manually in Keychain Access:
+1. Menu: Keychain Access > Certificate Assistant > Create a Certificate...
+2. Name: `PorscheBar Development`, Identity Type: Self Signed Root, Certificate Type: Code Signing
+3. Double-click the certificate > Trust > Code Signing: Always Trust
 
 ## Running Tests
 

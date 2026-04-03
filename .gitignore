@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+
+# Build output
+PorscheBar.app/Contents/MacOS/PorscheBar
+PorscheBar.app/Contents/_CodeSignature/
+
+# Claude Code
+.claude/
+.agents/
+skills-lock.json
